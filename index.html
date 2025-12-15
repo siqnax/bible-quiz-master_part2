@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Bible Quiz - Test your knowledge of Scripture">
+    <title>Bible Quiz Master</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+    <!-- Night Mode Toggle -->
+    <button id="nightModeToggle" class="night-mode-toggle">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Header Navigation -->
+    <header class="main-header">
+        <div class="container">
+            <nav class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-bible"></i>
+                    <span>Bible Quiz Master</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#home" class="nav-link active" data-page="home">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#verse" class="nav-link" data-page="verse">
+                        <i class="fas fa-verse"></i> Verse of Day
+                    </a>
+                    <a href="#devotionals" class="nav-link" data-page="devotionals">
+                        <i class="fas fa-book-open"></i> Devotionals
+                    </a>
+                    <a href="#flashcards" class="nav-link" data-page="flashcards">
+                        <i class="fas fa-layer-group"></i> Flashcards
+                    </a>
+                    <a href="#multiplayer" class="nav-link" data-page="multiplayer">
+                        <i class="fas fa-users"></i> Multiplayer
+                    </a>
+                    <a href="#profile" class="nav-link" data-page="profile">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="#dashboard" class="nav-link" data-page="dashboard">
+                        <i class="fas fa-chart-line"></i> Dashboard
+                    </a>
+                </div>
+                <div class="header-stats">
+                    <span class="online-users">
+                        <i class="fas fa-users"></i>
+                        <span id="onlineCount">157</span> online
+                    </span>
+                    <span class="user-streak" id="streakDisplay">
+                        <i class="fas fa-fire"></i> Day 3
+                    </span>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="container">
+                <div class="hero-section">
+                    <h1>Test Your Bible Knowledge</h1>
+                    <p class="subtitle">Join thousands of believers in deepening your understanding of Scripture</p>
+                    
+                    <div class="quiz-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-question-circle"></i>
+                            <span class="stat-number" id="totalQuestions">1,250</span>
+                            <span class="stat-label">Questions</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <span class="stat-number" id="activeUsers">5,432</span>
+                            <span class="stat-label">Active Users</span>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-trophy"></i>
+                            <span class="stat-number" id="quizzesTaken">24,789</span>
+                            <span class="stat-label">Quizzes Taken</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Setup -->
+                <div class="quiz-setup">
+                    <h2>Start New Quiz</h2>
+                    <div class="setup-steps">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-label">Questions</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-label">Difficulty</span>
+                        </div>
+                        <div class="step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-label">Topic</span>
+                        </div>
+                        <div class="step" data-step="4">
+                            <span class="step-number">4</span>
+                            <span class="step-label">Mode</span>
+                        </div>
+                    </div>
+
+                    <div class="setup-options">
+                        <!-- Step 1: Questions Count -->
+                        <div class="setup-step active" id="step1">
+                            <h3>How many questions?</h3>
+                            <div class="options-grid">
+                                <button class="option-btn" data-questions="10">10 Questions</button>
+                                <button class="option-btn" data-questions="20">20 Questions</button>
+                                <button class="option-btn" data-questions="30">30 Questions</button>
+                                <button class="option-btn" data-questions="50">50 Questions (Marathon)</button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Difficulty -->
+                        <div class="setup-step" id="step2">
+                            <h3>Select Difficulty</h3>
+                            <div class="options-grid">
+                                <button class="option-btn" data-difficulty="mixed">
+                                    <i class="fas fa-random"></i> Mixed
+                                </button>
+                                <button class="option-btn" data-difficulty="easy">
+                                    <i class="fas fa-seedling"></i> Easy
+                                </button>
+                                <button class="option-btn" data-difficulty="medium">
+                                    <i class="fas fa-mountain"></i> Medium
+                                </button>
+                                <button class="option-btn" data-difficulty="hard">
+                                    <i class="fas fa-fire"></i> Hard
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Topic -->
+                        <div class="setup-step" id="step3">
+                            <h3>Select Topic</h3>
+                            <div class="options-grid">
+                                <button class="option-btn" data-topic="random">
+                                    <i class="fas fa-random"></i> Random Mix
+                                </button>
+                                <button class="option-btn" data-topic="old-testament">
+                                    <i class="fas fa-scroll"></i> Old Testament
+                                </button>
+                                <button class="option-btn" data-topic="new-testament">
+                                    <i class="fas fa-cross"></i> New Testament
+                                </button>
+                                <button class="option-btn" data-topic="gospels">
+                                    <i class="fas fa-book"></i> Gospels
+                                </button>
+                                <button class="option-btn" data-topic="prophets">
+                                    <i class="fas fa-star"></i> Prophets
+                                </button>
+                                <button class="option-btn" data-topic="pauline-epistles">
+                                    <i class="fas fa-feather-alt"></i> Pauline Epistles
+                                </button>
+                                <button class="option-btn" data-topic="miracles">
+                                    <i class="fas fa-hand-sparkles"></i> Miracles
+                                </button>
+                                <button class="option-btn" data-topic="parables">
+                                    <i class="fas fa-parachute-box"></i> Parables
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Mode -->
+                        <div class="setup-step" id="step4">
+                            <h3>Select Quiz Mode</h3>
+                            <div class="mode-grid">
+                                <div class="mode-card" data-mode="standard">
+                                    <i class="fas fa-play-circle"></i>
+                                    <h4>Standard</h4>
+                                    <p>Regular quiz with scoring</p>
+                                </div>
+                                <div class="mode-card" data-mode="timed">
+                                    <i class="fas fa-stopwatch"></i>
+                                    <h4>Timed Challenge</h4>
+                                    <p>Race against the clock</p>
+                                </div>
+                                <div class="mode-card" data-mode="survival">
+                                    <i class="fas fa-heartbeat"></i>
+                                    <h4>Survival</h4>
+                                    <p>3 lives, see how far you get</p>
+                                </div>
+                                <div class="mode-card" data-mode="marathon">
+                                    <i class="fas fa-running"></i>
+                                    <h4>Marathon</h4>
+                                    <p>100+ questions challenge</p>
+                                </div>
+                                <div class="mode-card" data-mode="kids">
+                                    <i class="fas fa-child"></i>
+                                    <h4>Kids Mode</h4>
+                                    <p>Simplified for children</p>
+                                </div>
+                                <div class="mode-card" data-mode="expert">
+                                    <i class="fas fa-crown"></i>
+                                    <h4>Expert Level</h4>
+                                    <p>For Bible scholars</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setup-actions">
+                        <button id="prevStep" class="btn-secondary" disabled>
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button id="nextStep" class="btn-primary">
+                            Next <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button id="startQuiz" class="btn-success" style="display: none;">
+                            <i class="fas fa-play"></i> Start Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Daily Challenge -->
+                <div class="daily-challenge">
+                    <h2><i class="fas fa-calendar-star"></i> Daily Challenge</h2>
+                    <div class="challenge-card">
+                        <div class="challenge-info">
+                            <h3>Today's Special: Gospel Trivia</h3>
+                            <p>10 questions about Jesus' teachings • 2x XP • Time limit: 15 minutes</p>
+                            <div class="challenge-stats">
+                                <span><i class="fas fa-users"></i> 342 playing now</span>
+                                <span><i class="fas fa-trophy"></i> 50 XP bonus</span>
+                                <span><i class="fas fa-clock"></i> Ends in 5:32:10</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary" id="joinDaily">
+                            <i class="fas fa-play"></i> Join Challenge
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Achievements (Community) -->
+                <div class="community-achievements">
+                    <h2><i class="fas fa-trophy"></i> Recent Community Achievements</h2>
+                    <div class="achievements-feed">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Page -->
+        <section id="quiz" class="page">
+            <div class="container">
+                <div class="quiz-header">
+                    <div class="quiz-info">
+                        <span class="quiz-mode">Standard Quiz</span>
+                        <span class="quiz-topic">Old Testament</span>
+                    </div>
+                    <div class="quiz-timer">
+                        <div class="circular-timer">
+                            <svg width="60" height="60" viewBox="0 0 44 44">
+                                <circle class="timer-background" cx="22" cy="22" r="20"></circle>
+                                <circle class="timer-progress" cx="22" cy="22" r="20"></circle>
+                            </svg>
+                            <span id="timeLeft">30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="quizProgress"></div>
+                    </div>
+                    <div class="progress-text">
+                        Question <span id="currentQuestion">1</span> of <span id="totalQuestionsCount">10</span>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <span class="difficulty-badge easy">Easy</span>
+                        <span class="points-value">+10 pts</span>
+                    </div>
+                    <h2 class="question-text" id="questionText">Which book of the Bible comes immediately after Genesis?</h2>
+                    
+                    <div class="choices-container" id="choicesContainer">
+                        <!-- Choices will be populated by JavaScript -->
+                    </div>
+
+                    <div class="question-actions">
+                        <button class="btn-hint" id="hintButton">
+                            <i class="fas fa-lightbulb"></i> Hint (3 left)
+                        </button>
+                        <button class="btn-skip" id="skipButton">
+                            <i class="fas fa-forward"></i> Skip (-5 pts)
+                        </button>
+                        <button class="btn-report" id="reportButton">
+                            <i class="fas fa-flag"></i> Report Question
+                        </button>
+                    </div>
+
+                    <!-- Hint Display -->
+                    <div class="hint-container" id="hintContainer" style="display: none;">
+                        <div class="hint-content">
+                            <h4><i class="fas fa-lightbulb"></i> Hint</h4>
+                            <p id="hintText">This is a hint about the question...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feedback Modal -->
+                <div class="feedback-modal" id="feedbackModal">
+                    <div class="feedback-content">
+                        <div class="feedback-correct" id="correctFeedback">
+                            <i class="fas fa-check-circle"></i>
+                            <h3>Correct!</h3>
+                            <p>Well done! You answered correctly.</p>
+                            <div class="verse-reference">
+                                <strong>Reference:</strong> <span id="verseRef">Exodus 20:3</span>
+                            </div>
+                            <div class="explanation" id="explanationText">
+                                This verse is part of the Ten Commandments.
+                            </div>
+                            <button class="btn-primary" id="nextQuestionBtn">Next Question</button>
+                        </div>
+                        <div class="feedback-wrong" id="wrongFeedback">
+                            <i class="fas fa-times-circle"></i>
+                            <h3>Incorrect</h3>
+                            <p>The correct answer is: <span id="correctAnswerText"></span></p>
+                            <div class="verse-reference">
+                                <strong>Reference:</strong> <span id="wrongVerseRef">Exodus 20:3</span>
+                            </div>
+                            <div class="explanation" id="wrongExplanationText">
+                                This verse is part of the Ten Commandments.
+                            </div>
+                            <button class="btn-primary" id="nextQuestionBtnWrong">Next Question</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section id="results" class="page">
+            <div class="container">
+                <div class="results-header">
+                    <h1><i class="fas fa-trophy"></i> Quiz Complete!</h1>
+                    <p class="subtitle">Here's how you did</p>
+                </div>
+
+                <div class="results-summary">
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <span class="score-percent" id="scorePercent">85%</span>
+                            <span class="score-label">Score</span>
+                        </div>
+                        <div class="score-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Correct Answers</span>
+                                <span class="detail-value" id="correctCount">8/10</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Time Taken</span>
+                                <span class="detail-value" id="timeTaken">4:32</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Total Points</span>
+                                <span class="detail-value" id="totalPoints">85</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Accuracy</span>
+                                <span class="detail-value" id="accuracy">92%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Insights -->
+                    <div class="ai-insights">
+                        <h3><i class="fas fa-robot"></i> AI Study Recommendations</h3>
+                        <div class="insight-card" id="aiInsight">
+                            <p>Based on your performance, we recommend studying the Book of Exodus. You missed questions about the Ten Commandments.</p>
+                            <button class="btn-secondary">
+                                <i class="fas fa-book"></i> Study Plan
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements Earned -->
+                <div class="achievements-earned">
+                    <h3><i class="fas fa-medal"></i> Achievements Earned</h3>
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="leaderboard-section">
+                    <h3><i class="fas fa-ranking-star"></i> Today's Leaderboard</h3>
+                    <div class="leaderboard">
+                        <table id="leaderboardTable">
+                            <!-- Populated by JavaScript -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="results-actions">
+                    <button class="btn-primary" id="shareResults">
+                        <i class="fas fa-share"></i> Share Results
+                    </button>
+                    <button class="btn-secondary" id="reviewQuiz">
+                        <i class="fas fa-redo"></i> Review Quiz
+                    </button>
+                    <button class="btn-success" id="newQuiz">
+                        <i class="fas fa-play"></i> New Quiz
+                    </button>
+                    <button class="btn-warning" id="saveScore">
+                        <i class="fas fa-save"></i> Save Score
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Verse of the Day Page -->
+        <section id="verse" class="page">
+            <div class="container">
+                <div class="verse-header">
+                    <h1><i class="fas fa-verse"></i> Verse of the Day</h1>
+                    <div class="verse-date">
+                        <i class="fas fa-calendar-day"></i>
+                        <span id="verseDate">November 15, 2024</span>
+                    </div>
+                </div>
+
+                <div class="verse-card">
+                    <div class="verse-text">
+                        <p id="verseContent">"For I know the plans I have for you," declares the LORD, "plans to prosper you and not to harm you, plans to give you hope and a future."</p>
+                        <div class="verse-reference">
+                            <span id="verseReference">Jeremiah 29:11 (NIV)</span>
+                        </div>
+                    </div>
+                    <div class="verse-explanation">
+                        <h4>Explanation</h4>
+                        <p id="verseExplanation">This verse is part of a letter Jeremiah wrote to the exiles in Babylon. It's a promise of God's good plans for His people, reminding them that even in difficult circumstances, God is working for their welfare.</p>
+                    </div>
+                    <div class="verse-actions">
+                        <button class="btn-primary" id="saveVerse">
+                            <i class="fas fa-bookmark"></i> Save Verse
+                        </button>
+                        <button class="btn-secondary" id="shareVerse">
+                            <i class="fas fa-share"></i> Share
+                        </button>
+                        <div class="verse-navigation">
+                            <button class="btn-nav" id="prevVerse">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </button>
+                            <button class="btn-nav" id="randomVerse">
+                                <i class="fas fa-random"></i> Random
+                            </button>
+                            <button class="btn-nav" id="nextVerse">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recently Viewed -->
+                <div class="recent-verses">
+                    <h3><i class="fas fa-history"></i> Recently Viewed Verses</h3>
+                    <div class="recent-list" id="recentVersesList">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flashcards Page -->
+        <section id="flashcards" class="page">
+            <div class="container">
+                <h1><i class="fas fa-layer-group"></i> Bible Flashcards</h1>
+                <div class="flashcards-controls">
+                    <div class="deck-selector">
+                        <select id="deckSelect" class="select-input">
+                            <option value="all">All Topics</option>
+                            <option value="gospels">Gospels</option>
+                            <option value="prophets">Prophets</option>
+                            <option value="miracles">Miracles</option>
+                            <option value="parables">Parables</option>
+                        </select>
+                    </div>
+                    <div class="mastery-stats">
+                        <div class="mastery-item mastered">
+                            <span class="mastery-count" id="masteredCount">12</span>
+                            <span>Mastered</span>
+                        </div>
+                        <div class="mastery-item reviewing">
+                            <span class="mastery-count" id="reviewingCount">8</span>
+                            <span>Reviewing</span>
+                        </div>
+                        <div class="mastery-item new-cards">
+                            <span class="mastery-count" id="newCount">15</span>
+                            <span>New Cards</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="flashcard-front">
+                            <h3 id="cardQuestion">Who was thrown into a lion's den for praying to God?</h3>
+                            <div class="card-tags">
+                                <span class="tag">Old Testament</span>
+                                <span class="tag">Difficulty: Easy</span>
+                            </div>
+                            <button class="btn-flip">Click to Reveal Answer</button>
+                        </div>
+                        <div class="flashcard-back">
+                            <h3>Answer</h3>
+                            <p id="cardAnswer">Daniel</p>
+                            <div class="card-reference">
+                                <strong>Reference:</strong> <span id="cardReference">Daniel 6:16</span>
+                            </div>
+                            <div class="card-explanation" id="cardExplanation">
+                                Daniel continued to pray three times a day despite King Darius's decree.
+                            </div>
+                            <div class="card-mastery">
+                                <p>How well did you know this?</p>
+                                <div class="mastery-buttons">
+                                    <button class="btn-mastery" data-mastery="again">Again</button>
+                                    <button class="btn-mastery" data-mastery="hard">Hard</button>
+                                    <button class="btn-mastery" data-mastery="good">Good</button>
+                                    <button class="btn-mastery" data-mastery="easy">Easy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-navigation">
+                        <button class="btn-nav" id="prevCard">
+                            <i class="fas fa-chevron-left"></i> Previous
+                        </button>
+                        <span class="card-counter">
+                            Card <span id="currentCardNum">1</span> of <span id="totalCards">35</span>
+                        </span>
+                        <button class="btn-nav" id="nextCard">
+                            Next <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Add other pages (Devotionals, Multiplayer, Profile, Dashboard, Testimonials, Support) similarly -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Bible Quiz Master</h3>
+                    <p>Deepen your understanding of Scripture through interactive quizzes and study tools.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#verse">Verse of the Day</a></li>
+                        <li><a href="#devotionals">Daily Devotionals</a></li>
+                        <li><a href="#flashcards">Flashcards</a></li>
+                        <li><a href="#multiplayer">Multiplayer</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#support">Support Us</a></li>
+                        <li><a href="#faq">FAQ / Help</a></li>
+                        <li><a href="#report">Report Bug</a></li>
+                        <li><a href="#suggest">Suggest Feature</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                        <li><a href="#terms">Terms of Service</a></li>
+                        <li><a href="#cookies">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Bible Quiz Master. All rights reserved.</p>
+                <p>All Scripture quotations, unless otherwise indicated, are taken from the Holy Bible.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Audio Elements -->
+    <audio id="correctSound" src="sounds/correct.mp3"></audio>
+    <audio id="wrongSound" src="sounds/wrong.mp3"></audio>
+    <audio id="flipSound" src="sounds/flip.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+

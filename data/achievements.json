@@ -1,0 +1,65 @@
+[
+    {
+      "id": "first_quiz",
+      "name": "First Steps",
+      "description": "Complete your first quiz",
+      "icon": "fas fa-footsteps",
+      "rarity": "common",
+      "criteria": {
+        "type": "quizzes",
+        "threshold": 1
+      },
+      "xp": 50
+    },
+    {
+      "id": "perfect_score",
+      "name": "Perfect Score",
+      "description": "Get 100% on a quiz",
+      "icon": "fas fa-star",
+      "rarity": "rare",
+      "criteria": {
+        "type": "accuracy",
+        "threshold": 100
+      },
+      "xp": 200
+    },
+    {
+      "id": "marathon_runner",
+      "name": "Marathon Runner",
+      "description": "Complete a 50-question quiz",
+      "icon": "fas fa-running",
+      "rarity": "uncommon",
+      "criteria": {
+        "type": "quiz_length",
+        "threshold": 50
+      },
+      "xp": 150
+    },
+    {
+      "id": "bible_scholar",
+      "name": "Bible Scholar",
+      "description": "Answer 1000 questions correctly",
+      "icon": "fas fa-graduation-cap",
+      "rarity": "epic",
+      "criteria": {
+        "type": "correct_answers",
+        "threshold": 1000
+      },
+      "xp": 500
+    },
+    {
+      "id": "seven_day_streak",
+      "name": "Weekly Warrior",
+      "description": "Maintain a 7-day streak",
+      "icon": "fas fa-fire",
+      "rarity": "uncommon",
+      "criteria": {
+        "type": "streak",
+        "days": 7
+      },
+      "xp": 100
+    }
+  ] 
+
+
+  

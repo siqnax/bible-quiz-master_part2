@@ -1,0 +1,223 @@
+[
+    {
+      "id": 1,
+      "type": "multiple-choice",
+      "question": "Which book of the Bible comes immediately after Genesis?",
+      "choices": ["Exodus", "Leviticus", "Numbers", "Deuteronomy"],
+      "correctAnswer": "Exodus",
+      "reference": "Exodus 1:1",
+      "difficulty": "easy",
+      "tags": ["old-testament", "torah", "beginners"],
+      "points": 10,
+      "negativePoints": 2,
+      "timer": 30,
+      "hints": [
+        "This book describes the Israelites' departure from Egypt",
+        "It contains the Ten Commandments",
+        "The main character is Moses"
+      ],
+      "explanations": {
+        "Leviticus": "Leviticus comes after Exodus, not immediately after Genesis",
+        "Numbers": "Numbers is the fourth book of the Bible",
+        "Deuteronomy": "Deuteronomy is the fifth book of the Bible"
+      }
+    },
+    {
+      "id": 2,
+      "type": "multiple-choice",
+      "question": "Who was thrown into a lion's den for praying to God?",
+      "choices": ["David", "Daniel", "Samson", "Jeremiah"],
+      "correctAnswer": "Daniel",
+      "reference": "Daniel 6:16",
+      "difficulty": "easy",
+      "tags": ["old-testament", "prophets", "miracles"],
+      "points": 10,
+      "negativePoints": 2,
+      "timer": 25,
+      "hints": [
+        "He was a prophet taken to Babylon",
+        "He interpreted dreams for Nebuchadnezzar",
+        "He was protected by God in the den"
+      ],
+      "explanations": {
+        "David": "David fought Goliath and became king of Israel",
+        "Samson": "Samson had great strength and fought the Philistines",
+        "Jeremiah": "Jeremiah was known as the weeping prophet"
+      }
+    },
+    {
+      "id": 3,
+      "type": "true-false",
+      "question": "Jesus turned water into wine at the wedding in Cana.",
+      "choices": ["True", "False"],
+      "correctAnswer": "True",
+      "reference": "John 2:1-11",
+      "difficulty": "easy",
+      "tags": ["new-testament", "gospels", "miracles"],
+      "points": 5,
+      "negativePoints": 5,
+      "timer": 20,
+      "hints": [
+        "This was Jesus' first miracle",
+        "It happened in Galilee",
+        "His mother was present at the wedding"
+      ]
+    },
+    {
+      "id": 4,
+      "type": "multiple-choice",
+      "question": "How many books are in the New Testament?",
+      "choices": ["27", "39", "66", "46"],
+      "correctAnswer": "27",
+      "reference": "Various",
+      "difficulty": "medium",
+      "tags": ["new-testament", "bible-basics"],
+      "points": 15,
+      "negativePoints": 3,
+      "timer": 30,
+      "hints": [
+        "The Old Testament has 39 books",
+        "The whole Bible has 66 books",
+        "It includes Gospels, Epistles, and Revelation"
+      ],
+      "explanations": {
+        "39": "That's the number of books in the Old Testament",
+        "66": "That's the total number of books in the Bible",
+        "46": "That's the number of books in the Catholic Old Testament"
+      }
+    },
+    {
+      "id": 5,
+      "type": "fill-in-blank",
+      "question": "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and ______.",
+      "choices": ["self-control"],
+      "correctAnswer": "self-control",
+      "reference": "Galatians 5:22-23",
+      "difficulty": "medium",
+      "tags": ["new-testament", "pauline-epistles", "fruit-of-spirit"],
+      "points": 20,
+      "negativePoints": 5,
+      "timer": 40,
+      "hints": [
+        "It's about controlling one's desires and impulses",
+        "It's the last in the list of nine fruits",
+        "It involves discipline and restraint"
+      ]
+    },
+    {
+      "id": 6,
+      "type": "multiple-answer",
+      "question": "Which of the following are considered Gospels? (Select all that apply)",
+      "choices": ["Matthew", "Mark", "Luke", "John", "Acts", "Romans"],
+      "correctAnswer": ["Matthew", "Mark", "Luke", "John"],
+      "reference": "Various",
+      "difficulty": "medium",
+      "tags": ["new-testament", "gospels"],
+      "points": 25,
+      "negativePoints": 8,
+      "timer": 45,
+      "hints": [
+        "There are four canonical Gospels",
+        "They tell the story of Jesus' life and ministry",
+        "The other books are epistles or historical books"
+      ],
+      "explanations": {
+        "Acts": "Acts is a historical book about the early church",
+        "Romans": "Romans is an epistle written by Paul"
+      }
+    },
+    {
+      "id": 7,
+      "type": "scripture-matching",
+      "question": "Match the scripture reference with its content:",
+      "choices": [
+        {"reference": "John 3:16", "content": "For God so loved the world..."},
+        {"reference": "Philippians 4:13", "content": "I can do all things..."},
+        {"reference": "Jeremiah 29:11", "content": "For I know the plans I have for you..."},
+        {"reference": "Psalm 23:1", "content": "The Lord is my shepherd..."}
+      ],
+      "correctAnswer": [
+        {"reference": "John 3:16", "content": "For God so loved the world..."},
+        {"reference": "Philippians 4:13", "content": "I can do all things..."},
+        {"reference": "Jeremiah 29:11", "content": "For I know the plans I have for you..."},
+        {"reference": "Psalm 23:1", "content": "The Lord is my shepherd..."}
+      ],
+      "difficulty": "hard",
+      "tags": ["scripture-memory", "popular-verses"],
+      "points": 30,
+      "negativePoints": 10,
+      "timer": 60,
+      "hints": [
+        "John 3:16 is about God's love and salvation",
+        "Philippians 4:13 is about strength through Christ",
+        "Jeremiah 29:11 is about God's plans",
+        "Psalm 23 is about God as shepherd"
+      ]
+    },
+    {
+      "id": 8,
+      "type": "odd-one-out",
+      "question": "Which one of these is NOT a Gospel writer?",
+      "choices": ["Matthew", "Mark", "Luke", "Paul"],
+      "correctAnswer": "Paul",
+      "reference": "Various",
+      "difficulty": "easy",
+      "tags": ["new-testament", "gospels", "apostles"],
+      "points": 10,
+      "negativePoints": 3,
+      "timer": 25,
+      "hints": [
+        "Three of these wrote biographies of Jesus",
+        "One wrote letters to early churches",
+        "The odd one out was an apostle but not one of the Twelve"
+      ]
+    },
+    {
+      "id": 9,
+      "type": "chronological-order",
+      "question": "Arrange these Biblical events in chronological order:",
+      "choices": [
+        "Noah's Ark",
+        "Exodus from Egypt", 
+        "Birth of Jesus",
+        "David becomes king"
+      ],
+      "correctAnswer": ["Noah's Ark", "Exodus from Egypt", "David becomes king", "Birth of Jesus"],
+      "difficulty": "hard",
+      "tags": ["old-testament", "chronology", "history"],
+      "points": 35,
+      "negativePoints": 12,
+      "timer": 90,
+      "hints": [
+        "Noah lived before Abraham",
+        "Moses led the Exodus",
+        "David lived around 1000 BC",
+        "Jesus was born around 4 BC"
+      ]
+    },
+    {
+      "id": 10,
+      "type": "multiple-choice",
+      "question": "What was the occupation of Matthew before becoming an apostle?",
+      "choices": ["Fisherman", "Tax collector", "Tentmaker", "Shepherd"],
+      "correctAnswer": "Tax collector",
+      "reference": "Matthew 9:9",
+      "difficulty": "medium",
+      "tags": ["new-testament", "gospels", "apostles"],
+      "points": 15,
+      "negativePoints": 4,
+      "timer": 30,
+      "hints": [
+        "He was sitting at a tax booth when Jesus called him",
+        "His job was unpopular among Jews",
+        "He wrote one of the Gospels"
+      ],
+      "explanations": {
+        "Fisherman": "That was Peter, Andrew, James, and John",
+        "Tentmaker": "That was Paul's occupation",
+        "Shepherd": "Many Old Testament figures were shepherds"
+      }
+    }
+  ] 
+
+  
